@@ -3,7 +3,7 @@ name: tests
 on:
   pull_request:
   push:
-    branches: [ master ]
+    branches: [ main ]
   workflow_call:
 
 jobs:
@@ -12,11 +12,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: [3.2.9, 3.3.10, 3.4.8, 4.0.0]
+        ruby: ['3.2.11', '3.3.14', '3.4.13', '4.0.10']
     env:
       RAILS_ENV: test
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby }}
@@ -24,7 +24,7 @@ jobs:
 
       - name: Appraisal Install
         run: bundle exec appraisal install
-    
+
       - name: Rubocop
         run: bundle exec rubocop
 

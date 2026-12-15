@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name          = "puma-pool-usage"
-  spec.version       = "2.0.0"
+  spec.version       = "2.1.0"
   spec.authors       = ["Brandon Medenwald"]
   spec.email         = ["brandon@simplymadeapps.com"]
 
@@ -25,7 +25,7 @@ Gem::Specification.new do |spec|
   end
   spec.require_paths = ["lib"]
 
-  spec.add_dependency "puma", ">= 5.0", "< 8.0"
+  spec.add_dependency "puma", ">= 5.0", "< 9.0"
   spec.add_dependency "rails", ">= 7.2.0"
 
   spec.add_development_dependency "appraisal"
